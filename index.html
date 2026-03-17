@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laravel para Iniciantes — Guia Completo de Arquitetura</title>
+  <meta name="description" content="Tutorial completo sobre Laravel, MVC, ciclo de vida, Service Providers, Facades e Middleware para iniciantes." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" crossorigin="anonymous" />
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div class="overlay" id="overlay"></div>
+
+<!-- ══════════════ SIDEBAR ══════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon">L</div>
+      <span>Laravel</span>
+    </div>
+    <div class="sidebar-subtitle">Guia para Iniciantes</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-title">Fundamentos</div>
+    <div class="nav-item" data-target="intro">
+      <span class="nav-icon">🚀</span> O que é Laravel
+    </div>
+    <div class="nav-item" data-target="historia">
+      <span class="nav-icon">📖</span> Por que foi criado
+    </div>
+    <div class="nav-item" data-target="mvc">
+      <span class="nav-icon">🏗️</span> Padrão MVC
+    </div>
+    <div class="nav-item" data-target="active-record">
+      <span class="nav-icon">🗄️</span> Active Record (Eloquent)
+    </div>
+    <div class="nav-item" data-target="vantagens">
+      <span class="nav-icon">⚖️</span> Vantagens e Desvantagens
+    </div>
+
+    <div class="nav-section-title">Estrutura</div>
+    <div class="nav-item" data-target="diretorios">
+      <span class="nav-icon">📁</span> Estrutura de Diretórios
+    </div>
+
+    <div class="nav-section-title">Arquitetura</div>
+    <div class="nav-item" data-target="ciclo-vida">
+      <span class="nav-icon">🔄</span> Ciclo de Vida (Request)
+    </div>
+    <div class="nav-item" data-target="service-providers">
+      <span class="nav-icon">🔌</span> Service Providers
+    </div>
+    <div class="nav-item" data-target="facades">
+      <span class="nav-icon">🪟</span> Facades
+    </div>
+    <div class="nav-item" data-target="middleware">
+      <span class="nav-icon">🛡️</span> Middleware
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    Laravel para Iniciantes &mdash; 2024
+  </div>
+</aside>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">🎓 Tutorial para Iniciantes</div>
+    <h1>Aprenda <span class="accent">Laravel</span><br>do Zero</h1>
+    <p class="hero-desc">
+      Entenda toda a arquitetura do framework PHP mais popular do mundo.
+      De MVC a Service Providers, explicado de forma simples e direta.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-value">2011</span>
+        <span class="hero-stat-label">Ano de lançamento</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">#1</span>
+        <span class="hero-stat-label">Framework PHP</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">+30M</span>
+        <span class="hero-stat-label">Downloads mensais</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-value">9</span>
+        <span class="hero-stat-label">Tópicos cobertos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ══════════ SEÇÃO 1: O QUE É LARAVEL ══════════ -->
+    <section class="section" id="intro">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h1 class="section-title">O que é o Laravel?</h1>
+      </div>
+
+      <p>
+        <strong>Laravel</strong> é um framework PHP de código aberto (open-source) criado por
+        <strong>Taylor Otwell</strong> em 2011. Ele fornece uma estrutura completa para o
+        desenvolvimento de aplicações web modernas, seguindo o padrão de arquitetura
+        <strong>MVC (Model-View-Controller)</strong>.
+      </p>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+          <div class="info-box-title">O que é um framework?</div>
+          Pense num framework como uma <strong>caixa de ferramentas gigante</strong> que já vem
+          montada. Em vez de criar tudo do zero (sistema de login, validação, conexão com banco de dados),
+          você usa ferramentas prontas e testadas, focando só no que é único da sua aplicação.
+        </div>
+      </div>
+
+      <p>
+        Sem um framework, um desenvolvedor PHP precisaria resolver na mão problemas como:
+        conexão com banco de dados, proteção contra ataques, roteamento de URLs, validação de
+        formulários, envio de e-mails… O Laravel resolve tudo isso com código elegante e bem organizado.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🎯 Filosofia do Laravel</div>
+          <p style="margin:0; font-size:14px;">
+            "PHP para artesãos" — o Laravel foi projetado para que escrever código seja uma
+            experiência <strong>agradável e expressiva</strong>, sem sacrificar funcionalidade.
+            Cada linha de código deve ser clara e intuitiva.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title">⚙️ O que o Laravel usa internamente</div>
+          <p style="margin:0 0 8px; font-size:14px;">Tecnologias e padrões que ele abraça:</p>
+          <div>
+            <span class="tag purple">Composer</span>
+            <span class="tag blue">PHP 8+</span>
+            <span class="tag red">MVC</span>
+            <span class="tag green">ORM</span>
+            <span class="tag orange">Blade</span>
+            <span class="tag gray">REST</span>
+          </div>
+        </div>
+      </div>
+
+      <p>
+        O Laravel usa o <strong>Composer</strong> (gerenciador de pacotes do PHP) para
+        gerenciar suas dependências, o que torna super fácil adicionar novas bibliotecas ao projeto.
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 2: HISTÓRIA ══════════ -->
+    <section class="section" id="historia">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h1 class="section-title">Por que o Laravel foi criado?</h1>
+      </div>
+
+      <p>
+        Para entender o <em>porquê</em> do Laravel existir, precisamos entender o contexto do
+        PHP antes de 2011.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          <strong>Taylor Otwell</strong> trabalhava com <strong>CodeIgniter</strong>, o framework
+          PHP mais popular da época. Mas ficou frustrado com suas limitações: sem suporte nativo
+          para autenticação, ORM fraco, sem migrations e sem tooling moderno. Ele decidiu criar
+          o seu próprio framework.
+        </p>
+      </div>
+
+      <h2>Problemas que o Laravel veio resolver</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">😖 Antes do Laravel</div>
+          <ul style="margin:0; padding-left:18px;">
+            <li>Conexões com banco feitas manualmente com SQL crú</li>
+            <li>Sem estrutura definida — cada projeto era diferente</li>
+            <li>Autenticação reescrita do zero em cada projeto</li>
+            <li>Zero proteção automática (SQL Injection, XSS, CSRF)</li>
+            <li>Deploy caótico, sem controle de versão do banco</li>
+            <li>Testes difíceis ou simplesmente ignorados</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">😊 Com o Laravel</div>
+          <ul style="margin:0; padding-left:18px;">
+            <li><strong>Eloquent ORM</strong> — banco de dados como objetos PHP</li>
+            <li>Estrutura MVC padronizada e consistente</li>
+            <li>Autenticação completa já integrada</li>
+            <li>Proteção contra ataques já ativada por padrão</li>
+            <li><strong>Migrations</strong> — versionamento do banco de dados</li>
+            <li>Testes facilitados com abstrações prontas</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Linha do tempo do Laravel</h2>
+
+      <div class="card">
+        <div style="display:flex; flex-direction:column; gap:0; padding-left:8px; border-left: 3px solid var(--laravel-red);">
+          <div style="display:flex; gap:20px; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2011</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 1.0</strong> — Primeiro lançamento. Só tinha roteamento e controllers.</span>
+          </div>
+          <div style="display:flex; gap:20px; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2012</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 3.0</strong> — Artisan CLI, migrations e pacotes introduzidos.</span>
+          </div>
+          <div style="display:flex; gap:20px; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2013</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 4.0</strong> — Grande reescrita usando Composer. Fundação moderna.</span>
+          </div>
+          <div style="display:flex; gap:20px; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2015</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 5.0</strong> — Nova estrutura de diretórios, Service Providers e Contracts.</span>
+          </div>
+          <div style="display:flex; gap:20px; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2020</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 8</strong> — Jetstream, Livewire, Inertia.js, modelos em app/Models/.</span>
+          </div>
+          <div style="display:flex; gap:20px; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2023</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 10</strong> — Suporte a PHP 8.1+, Pest 2, melhorias de performance.</span>
+          </div>
+          <div style="display:flex; gap:20px; padding: 10px 0;">
+            <span style="min-width:45px; font-weight:800; color:var(--laravel-red);">2024</span>
+            <span style="font-size:14px; color:#4a5568;"><strong>Laravel 11</strong> — Estrutura simplificada, Reverb (WebSockets), Volt.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 3: MVC ══════════ -->
+    <section class="section" id="mvc">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h1 class="section-title">Padrão MVC no Laravel</h1>
+      </div>
+
+      <p>
+        <strong>MVC</strong> (Model-View-Controller) é um <strong>padrão de arquitetura de software</strong>
+        que separa a aplicação em três camadas com responsabilidades distintas. É o padrão central
+        do Laravel.
+      </p>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Por que separar em camadas?</div>
+          Imagine um restaurante: o <strong>garçom</strong> anota o pedido, o
+          <strong>cozinheiro</strong> prepara o prato e o <strong>cardápio</strong> mostra as
+          opções. Cada um tem sua função. Se o cardápio mudar, o cozinheiro não precisa ser
+          treinado de novo. No software, essa separação facilita manutenção e trabalho em equipe.
+        </div>
+      </div>
+
+      <div class="mvc-cards">
+
+        <div class="mvc-card model">
+          <div class="mvc-icon">
+            <span class="mvc-letter">M</span>
+          </div>
+          <div class="mvc-title">Model</div>
+          <div class="mvc-subtitle">Modelo / Dados</div>
+          <div class="mvc-desc">
+            Representa e gerencia os <strong>dados da aplicação</strong>. Contém a lógica de acesso
+            ao banco de dados e as regras de negócio relacionadas aos dados. No Laravel, usa o
+            <strong>Eloquent ORM</strong>.
+            <br><br>
+            📂 Fica em: <code>app/Models/</code>
+          </div>
+        </div>
+
+        <div class="mvc-card view">
+          <div class="mvc-icon">
+            <span class="mvc-letter">V</span>
+          </div>
+          <div class="mvc-title">View</div>
+          <div class="mvc-subtitle">Visão / Interface</div>
+          <div class="mvc-desc">
+            É <strong>o que o usuário vê</strong>. Contém os templates HTML que exibem os dados
+            recebidos do Controller. No Laravel, usa o motor de templates <strong>Blade</strong>.
+            Views <em>não devem ter</em> lógica de negócio pesada.
+            <br><br>
+            📂 Fica em: <code>resources/views/</code>
+          </div>
+        </div>
+
+        <div class="mvc-card ctrl">
+          <div class="mvc-icon">
+            <span class="mvc-letter">C</span>
+          </div>
+          <div class="mvc-title">Controller</div>
+          <div class="mvc-subtitle">Controlador / Lógica</div>
+          <div class="mvc-desc">
+            O <strong>intermediário</strong> entre Model e View. Recebe a requisição do usuário,
+            consulta os dados no Model, processa a lógica necessária e devolve a View preenchida.
+            <br><br>
+            📂 Fica em: <code>app/Http/Controllers/</code>
+          </div>
+        </div>
+
+      </div>
+
+      <h2>Como o fluxo MVC funciona?</h2>
+
+      <div class="flow-diagram">
+        <div class="flow-diagram-title">Fluxo de uma requisição no padrão MVC</div>
+        <div class="flow-row">
+          <div>
+            <div class="flow-box slate">🌐 Browser</div>
+            <div class="flow-label">Usuário acessa URL</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div>
+            <div class="flow-box indigo">🗺️ Router</div>
+            <div class="flow-label">Direciona a rota</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div>
+            <div class="flow-box orange">⚙️ Controller</div>
+            <div class="flow-label">Processa lógica</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div>
+            <div class="flow-box purple">🗃️ Model</div>
+            <div class="flow-label">Acessa dados</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div>
+            <div class="flow-box blue">🖼️ View</div>
+            <div class="flow-label">Renderiza HTML</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div>
+            <div class="flow-box green">✅ Response</div>
+            <div class="flow-label">Resposta ao usuário</div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Exemplos práticos de cada camada</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">routes/web.php — Definindo a rota</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+use App\Http\Controllers\PostController;
+use Illuminate\Support\Facades\Route;
+
+// Quando o usuário acessar "/posts", chama o método index() do PostController
+Route::get('/posts', [PostController::class, 'index']);
+
+// Quando acessar "/posts/5", chama o método show() passando id=5
+Route::get('/posts/{id}', [PostController::class, 'show']);</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">app/Http/Controllers/PostController.php — Controller</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+namespace App\Http\Controllers;
+
+use App\Models\Post; // Importa o Model
+
+class PostController extends Controller
+{
+    // Lista todos os posts
+    public function index()
+    {
+        // 1. Busca dados no Model
+        $posts = Post::all();
+
+        // 2. Passa os dados para a View
+        return view('posts.index', ['posts' => $posts]);
+    }
+
+    // Exibe um post específico
+    public function show($id)
+    {
+        $post = Post::findOrFail($id); // Busca por ID (retorna 404 se não achar)
+        return view('posts.show', compact('post'));
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">app/Models/Post.php — Model (Eloquent)</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Post extends Model
+{
+    // O Laravel automaticamente mapeia esta classe para a tabela "posts" no banco
+
+    // Campos que podem ser preenchidos em massa
+    protected $fillable = ['titulo', 'conteudo', 'autor_id'];
+
+    // Relacionamento: um post pertence a um usuário
+    public function autor()
+    {
+        return $this->belongsTo(User::class, 'autor_id');
+    }
+
+    // Relacionamento: um post tem muitos comentários
+    public function comentarios()
+    {
+        return $this->hasMany(Comentario::class);
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">resources/views/posts/index.blade.php — View (Blade)</span>
+        </div>
+        <pre><code class="language-php">&lt;!-- O Blade usa {{ }} para exibir dados de forma segura (protegido contra XSS) --&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="pt-BR"&gt;
+&lt;head&gt;
+    &lt;title&gt;Lista de Posts&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Todos os Posts&lt;/h1&gt;
+
+    @foreach($posts as $post)   {{-- Diretiva Blade para loop --}}
+        &lt;article&gt;
+            &lt;h2&gt;{{ $post->titulo }}&lt;/h2&gt;
+            &lt;p&gt;{{ $post->conteudo }}&lt;/p&gt;
+            &lt;small&gt;Por: {{ $post->autor->name }}&lt;/small&gt;
+        &lt;/article&gt;
+    @endforeach
+
+    @if($posts->isEmpty())
+        &lt;p&gt;Nenhum post encontrado.&lt;/p&gt;
+    @endif
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 4: ACTIVE RECORD ══════════ -->
+    <section class="section" id="active-record">
+      <div class="section-header">
+        <div class="section-num">4</div>
+        <h1 class="section-title">Active Record — o padrão por trás do Eloquent</h1>
+      </div>
+
+      <p>
+        O <strong>Eloquent ORM</strong> do Laravel é construído sobre o padrão de design chamado
+        <strong>Active Record</strong>. Entender esse padrão explica boa parte do "por que" o
+        Eloquent funciona do jeito que funciona.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          📖 <strong>Definição:</strong> No padrão Active Record, um objeto representa <em>uma linha
+          de uma tabela no banco de dados</em> e carrega junto a si toda a lógica para ler, inserir,
+          atualizar e deletar esse registro. O objeto <strong>e</strong> seus dados vivem juntos na
+          mesma classe.
+        </p>
+      </div>
+
+      <h2>Active Record vs outros padrões</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color:#7c3aed;">🟣 Active Record (Eloquent / Laravel)</div>
+          <p style="font-size:14px; margin-bottom:8px;">A classe modelo representa <strong>o objeto e a tabela ao mesmo tempo</strong>. Ela sabe como se salvar, se buscar e se deletar.</p>
+          <ul style="font-size:13px; margin:0; padding-left:18px;">
+            <li>Simples e intuitivo para começar</li>
+            <li>Menos código boilerplate</li>
+            <li>Objeto e persistência acoplados</li>
+            <li>Ideal para CRUD e regras de negócio simples</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color:#0284c7;">🔵 Data Mapper (Doctrine / Symfony)</div>
+          <p style="font-size:14px; margin-bottom:8px;">Separa completamente o objeto de negócio (entidade) da lógica de persistência (repositório).</p>
+          <ul style="font-size:13px; margin:0; padding-left:18px;">
+            <li>Mais complexo, porém mais flexível</li>
+            <li>Objeto não conhece o banco</li>
+            <li>Melhor para domínios complexos (DDD)</li>
+            <li>Mais fácil de testar de forma totalmente isolada</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Como o Active Record se manifesta no Eloquent</h2>
+
+      <p>Cada classe Model que estende <code>Illuminate\Database\Eloquent\Model</code> ganha
+      automaticamente todos os métodos de interação com o banco. A classe em si <strong>é</strong>
+      o registro da tabela — não precisa de nenhum repositório externo.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">app/Models/Produto.php — estrutura de um Model Active Record</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Produto extends Model
+{
+    use SoftDeletes; // Habilita soft delete (deleted_at)
+
+    // Eloquent infere a tabela como "produtos" (snake_case + plural)
+    // Para sobrescrever: protected $table = 'minha_tabela';
+
+    // Campos que podem ser preenchidos via create() ou fill()
+    protected $fillable = ['nome', 'preco', 'estoque', 'ativo'];
+
+    // Cast automático de tipos ao ler/escrever atributos
+    protected $casts = [
+        'preco'   =&gt; 'decimal:2',
+        'ativo'   =&gt; 'boolean',
+        'criado_em' =&gt; 'datetime',
+    ];
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">CRUD completo com Active Record / Eloquent</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+
+// ─── CREATE ─────────────────────────────────────────────────────────────
+// Forma 1: instanciar, atribuir e salvar
+$produto = new Produto();
+$produto-&gt;nome    = 'Teclado Mecânico';
+$produto-&gt;preco   = 299.90;
+$produto-&gt;estoque = 50;
+$produto-&gt;save();  // Executa: INSERT INTO produtos (nome, preco, estoque) VALUES (...)
+
+// Forma 2: criar em massa de uma vez (requer campos em $fillable)
+$produto = Produto::create([
+    'nome'    =&gt; 'Mouse Gamer',
+    'preco'   =&gt; 149.90,
+    'estoque' =&gt; 30,
+]);
+
+// ─── READ ────────────────────────────────────────────────────────────────
+$todos    = Produto::all();                            // SELECT * FROM produtos
+$um       = Produto::find(1);                          // SELECT ... WHERE id = 1
+$ou404    = Produto::findOrFail(99);                   // Lança erro 404 se não achar
+$caros    = Produto::where('preco', '&gt;', 100)-&gt;get(); // WHERE preco &gt; 100
+$primeiro = Produto::where('ativo', true)-&gt;first();    // Retorna apenas um
+
+// Ordenar, limitar e paginar
+$produtos = Produto::orderBy('preco', 'desc')-&gt;take(10)-&gt;get();
+$paginado = Produto::paginate(15); // Paginação automática com links
+
+// ─── UPDATE ─────────────────────────────────────────────────────────────
+$produto = Produto::find(1);
+$produto-&gt;preco = 259.90;
+$produto-&gt;save();  // Executa: UPDATE produtos SET preco = 259.90 WHERE id = 1
+
+// Atualizar múltiplos registros de uma vez
+Produto::where('estoque', 0)-&gt;update(['ativo' =&gt; false]);
+
+// ─── DELETE ─────────────────────────────────────────────────────────────
+$produto = Produto::find(1);
+$produto-&gt;delete();       // Com SoftDeletes: marca deleted_at = now()
+                           // Sem SoftDeletes: DELETE FROM produtos WHERE id = 1
+
+// Soft Delete — o registro não some do banco
+$produto-&gt;restore();      // Desfaz o soft delete (limpa deleted_at)
+$produto-&gt;forceDelete();  // Remove de verdade mesmo com SoftDeletes ativo</code></pre>
+      </div>
+
+      <h2>Convenções automáticas do Eloquent</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Convenção</th>
+              <th>Padrão assumido</th>
+              <th>Como sobrescrever</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Nome da tabela</td>
+              <td>Snake_case plural do Model (<code>Post</code> → <code>posts</code>, <code>OrderItem</code> → <code>order_items</code>)</td>
+              <td><code>protected $table = 'minha_tabela';</code></td>
+            </tr>
+            <tr>
+              <td>Chave primária</td>
+              <td><code>id</code> inteiro auto-incremento</td>
+              <td><code>protected $primaryKey = 'codigo';</code></td>
+            </tr>
+            <tr>
+              <td>Timestamps</td>
+              <td>Colunas <code>created_at</code> e <code>updated_at</code> gerenciadas automaticamente</td>
+              <td><code>public $timestamps = false;</code></td>
+            </tr>
+            <tr>
+              <td>Conexão com banco</td>
+              <td>Conexão padrão definida no <code>.env</code></td>
+              <td><code>protected $connection = 'mysql_secundario';</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Relacionamentos — a parte mais poderosa</h2>
+
+      <p>No Active Record do Eloquent, os relacionamentos entre tabelas são definidos como
+      <strong>métodos na própria classe Model</strong>. O Eloquent monta as queries SQL automaticamente.</p>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">Tipos de relacionamentos no Eloquent</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+
+// ── hasMany: Um user TEM MUITOS posts ────────────────────────────────────
+class User extends Model {
+    public function posts() {
+        return $this-&gt;hasMany(Post::class); // Chave estrangeira inferida: user_id
+    }
+}
+
+// ── belongsTo: Um post PERTENCE A um user ────────────────────────────────
+class Post extends Model {
+    public function autor() {
+        return $this-&gt;belongsTo(User::class, 'user_id');
+    }
+
+    // ── belongsToMany: Um post TEM MUITAS tags (e vice-versa) ────────────
+    public function tags() {
+        return $this-&gt;belongsToMany(Tag::class); // Tabela pivot inferida: post_tag
+    }
+
+    // ── hasOne: Um post TEM UM resumo ────────────────────────────────────
+    public function resumo() {
+        return $this-&gt;hasOne(Resumo::class);
+    }
+}
+
+// ── Usando os relacionamentos ─────────────────────────────────────────────
+$user  = User::find(1);
+$posts = $user-&gt;posts;         // SELECT * FROM posts WHERE user_id = 1
+
+// ── Eager Loading: carrega tudo de uma vez (evita N+1) ───────────────────
+$users = User::with('posts')-&gt;get();
+// Gera APENAS 2 queries — uma para users, uma para todos os posts
+
+// ── Eager Loading aninhado ────────────────────────────────────────────────
+$posts = Post::with(['autor', 'tags', 'comentarios.autor'])-&gt;get();</code></pre>
+      </div>
+
+      <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Problema N+1 — o erro mais comum com Active Record</div>
+          O <strong>problema N+1</strong> ocorre quando você faz 1 query para buscar N registros
+          e depois dispara N queries extras para carregar um relacionamento de cada um deles.
+          <br><br>
+          <strong>❌ Ruim (N+1):</strong> <code>Post::all()</code> + acessar <code>$post->autor</code> no loop = <strong>1 + N queries</strong><br>
+          <strong>✅ Bom (eager load):</strong> <code>Post::with('autor')->get()</code> = sempre <strong>2 queries</strong>
+        </div>
+      </div>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Criando um Model via Artisan</div>
+          <code>php artisan make:model Produto</code> — cria só o model<br>
+          <code>php artisan make:model Produto -m</code> — model + migration<br>
+          <code>php artisan make:model Produto -mcr</code> — model + migration + controller com CRUD completo
+        </div>
+      </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 5: VANTAGENS E DESVANTAGENS ══════════ -->
+    <section class="section" id="vantagens">
+      <div class="section-header">
+        <div class="section-num">5</div>
+        <h1 class="section-title">Vantagens e Desvantagens</h1>
+      </div>
+
+      <p>
+        Como toda tecnologia, o Laravel tem seus pontos fortes e fracos. Conhecer ambos ajuda
+        a decidir quando usá-lo e o que esperar durante o aprendizado.
+      </p>
+
+      <div class="pros-cons">
+        <div class="pros-card">
+          <div class="pros-cons-title">✅ Vantagens</div>
+          <ul class="pros-cons-list">
+            <li><span class="badge">✅</span><span><strong>Sintaxe elegante</strong> — Código legível, expressivo e próximo do inglês natural.</span></li>
+            <li><span class="badge">✅</span><span><strong>Documentação excelente</strong> — Completa, atualizada e com exemplos claros em laravel.com.</span></li>
+            <li><span class="badge">✅</span><span><strong>Artisan CLI</strong> — Gera arquivos, roda migrations e muito mais com um comando.</span></li>
+            <li><span class="badge">✅</span><span><strong>Eloquent ORM</strong> — Banco de dados virou objetos PHP. Relacionamentos intuitivos.</span></li>
+            <li><span class="badge">✅</span><span><strong>Blade Templates</strong> — Motor de templates simples, poderoso e com layouts por herança.</span></li>
+            <li><span class="badge">✅</span><span><strong>Segurança embutida</strong> — Proteção contra CSRF, SQL Injection e XSS por padrão.</span></li>
+            <li><span class="badge">✅</span><span><strong>Ecossistema rico</strong> — Livewire, Inertia.js, Filament, Horizon, Telescope…</span></li>
+            <li><span class="badge">✅</span><span><strong>Comunidade enorme</strong> — Muitos pacotes, tutoriais, vídeos e fóruns de ajuda.</span></li>
+            <li><span class="badge">✅</span><span><strong>Queue &amp; Jobs</strong> — Sistema de filas para tarefas pesadas em background.</span></li>
+            <li><span class="badge">✅</span><span><strong>Suporte LTS</strong> — Versões com suporte estendido para projetos de longo prazo.</span></li>
+          </ul>
+        </div>
+        <div class="cons-card">
+          <div class="pros-cons-title">❌ Desvantagens</div>
+          <ul class="pros-cons-list">
+            <li><span class="badge">❌</span><span><strong>Curva de aprendizado</strong> — Para iniciantes em PHP, pode ser sobrecarregante no início.</span></li>
+            <li><span class="badge">❌</span><span><strong>Muita "magia"</strong> — Façades e helpers escondem o que realmente acontece por baixo.</span></li>
+            <li><span class="badge">❌</span><span><strong>Pesado para pequenos projetos</strong> — Para uma API simples ou script, pode ser excessivo.</span></li>
+            <li><span class="badge">❌</span><span><strong>Versões quebram compatibilidade</strong> — Upgrades entre versões maiores exigem esforço.</span></li>
+            <li><span class="badge">❌</span><span><strong>Performance</strong> — Sem configuração adequada (cache, OPcache), pode ser mais lento que PHP puro.</span></li>
+            <li><span class="badge">❌</span><span><strong>PHP 8+ obrigatório</strong> — Versões recentes exigem PHP moderno, impossível em servidores legados.</span></li>
+            <li><span class="badge">❌</span><span><strong>Abstração excessiva</strong> — Pode esconder bugs difíceis de debugar para quem não conhece o internals.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="info-box success">
+        <span class="info-box-icon">✅</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Quando usar Laravel?</div>
+          Laravel brilha em <strong>aplicações web de médio a grande porte</strong>: sistemas com múltiplos usuários,
+          painéis administrativos, APIs REST, e-commerces, SaaS e portais. Se você precisa de algo robusto,
+          seguro e com muito suporte da comunidade, Laravel é uma excelente escolha.
+        </div>
+      </div>
+
+      <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Quando NÃO usar?</div>
+          Para scripts simples, landing pages estáticas ou microservices muito pequenos,
+          considere ferramentas mais leves como Lumen (versão micro do Laravel), SlimPHP
+          ou até PHP puro.
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 6: ESTRUTURA DE DIRETÓRIOS ══════════ -->
+    <section class="section" id="diretorios">
+      <div class="section-header">
+        <div class="section-num">6</div>
+        <h1 class="section-title">Estrutura de Diretórios</h1>
+      </div>
+
+      <p>
+        Ao criar um novo projeto Laravel com <code>composer create-project laravel/laravel meu-projeto</code>,
+        você recebe esta estrutura de pastas. Entendê-la é fundamental para trabalhar com o framework.
+      </p>
+
+      <div class="dir-tree">
+        <div class="dir-row"><span class="d-folder">📁 meu-projeto/</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 app/</span><span class="d-comment">⭐ Código principal da aplicação</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 Console/</span><span class="d-comment">Comandos Artisan customizados</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 Exceptions/</span><span class="d-comment">Handler de exceções e erros</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 Http/</span><span class="d-comment">Recebe e trata as requisições HTTP</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   │   ├── </span><span class="d-folder">📁 Controllers/</span><span class="d-comment">⭐ Controllers da aplicação</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   │   ├── </span><span class="d-folder">📁 Middleware/</span><span class="d-comment">Filtros de requisição</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   │   └── </span><span class="d-folder">📁 Requests/</span><span class="d-comment">Validação de formulários (Form Requests)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 Models/</span><span class="d-comment">⭐ Models do Eloquent (dados)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   └── </span><span class="d-folder">📁 Providers/</span><span class="d-comment">⭐ Service Providers</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 bootstrap/</span><span class="d-comment">Inicialização do framework (não editar)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 config/</span><span class="d-comment">⭐ Arquivos de configuração (app, db, mail…)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 database/</span><span class="d-comment">Tudo relacionado ao banco de dados</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 factories/</span><span class="d-comment">Fábricas de dados falsos para testes</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 migrations/</span><span class="d-comment">⭐ Controle de versão do banco de dados</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   └── </span><span class="d-folder">📁 seeders/</span><span class="d-comment">Populadores de dados iniciais</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 public/</span><span class="d-comment">⭐ Única pasta acessível pelo navegador</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   └── </span><span class="d-file">📄 index.php</span><span class="d-comment">Ponto de entrada de TODAS as requisições</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 resources/</span><span class="d-comment">Recursos "crus" (antes de compilar)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 css/</span><span class="d-comment">Arquivos CSS / Tailwind</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-folder">📁 js/</span><span class="d-comment">Arquivos JavaScript</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   └── </span><span class="d-folder">📁 views/</span><span class="d-comment">⭐ Templates Blade (.blade.php)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 routes/</span><span class="d-comment">⭐ Definição de todas as rotas</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   ├── </span><span class="d-file">📄 web.php</span><span class="d-comment">Rotas da aplicação web (com sessão e CSRF)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">│   └── </span><span class="d-file">📄 api.php</span><span class="d-comment">Rotas da API REST (sem sessão, com throttle)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 storage/</span><span class="d-comment">Arquivos gerados: logs, cache, uploads</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 tests/</span><span class="d-comment">Testes automatizados (Feature e Unit)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-folder">📁 vendor/</span><span class="d-comment">Dependências do Composer (não editar, não versionar)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">├── </span><span class="d-special">📄 .env</span><span class="d-comment">⭐ Variáveis de ambiente (senhas, chaves — NUNCA versionar!)</span></div>
+        <div class="dir-row"><span class="dir-tree-prefix">└── </span><span class="d-file">📄 composer.json</span><span class="d-comment">Lista de dependências PHP do projeto</span></div>
+      </div>
+
+      <div class="info-box warning">
+        <span class="info-box-icon">⚠️</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Atenção: .env e vendor/</div>
+          Esses dois nunca devem ser enviados para o Git! O <code>.env</code> contém senhas e chaves secretas.
+          O <code>vendor/</code> pode ser recriado com <code>composer install</code>.
+          O <code>.gitignore</code> já os exclui por padrão.
+        </div>
+      </div>
+
+      <h2>As pastas que você mais vai usar</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📁 app/Http/Controllers/</div>
+          <p style="margin:0; font-size:14px;">Aqui ficam seus Controllers. Cada controller geralmente corresponde a um recurso (PostController, UserController…). Para criar um: <code>php artisan make:controller PostController</code></p>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 app/Models/</div>
+          <p style="margin:0; font-size:14px;">Seus Models Eloquent. Cada model representa uma tabela no banco. Para criar um com migration: <code>php artisan make:model Post -m</code></p>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 resources/views/</div>
+          <p style="margin:0; font-size:14px;">Templates Blade (.blade.php). Organize em subpastas por recurso (posts/, users/, layouts/…). São como HTML com superpoderes PHP embutidos.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">📁 database/migrations/</div>
+          <p style="margin:0; font-size:14px;">Cada arquivo representa uma alteração no banco de dados. Execute com <code>php artisan migrate</code>. Permite que o time tenha o mesmo schema do banco sem compartilhar dumps SQL.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 7: CICLO DE VIDA ══════════ -->
+    <section class="section" id="ciclo-vida">
+      <div class="section-header">
+        <div class="section-num">7</div>
+        <h1 class="section-title">Ciclo de Vida de uma Request</h1>
+      </div>
+
+      <p>
+        Entender o que acontece desde que o usuário digita uma URL até a página aparecer na tela
+        é essencial para dominar o Laravel. Todo esse processo é chamado de
+        <strong>ciclo de vida de uma requisição</strong> (request lifecycle).
+      </p>
+
+      <div class="flow-diagram">
+        <div class="flow-diagram-title">Visão geral do ciclo de vida</div>
+        <div class="flow-row">
+          <div><div class="flow-box slate">🌐 Browser</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box red">📄 index.php</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box orange">🔌 Kernel</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box purple">🛡️ Middleware</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box indigo">🗺️ Router</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box blue">⚙️ Controller</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box green">📨 Response</div></div>
+        </div>
+      </div>
+
+      <h2>Passo a passo detalhado</h2>
+
+      <div class="lifecycle">
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">1</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Servidor Web recebe a requisição <span class="lc-badge">Nginx / Apache</span></div>
+            <p class="lc-desc">O usuário acessa uma URL no navegador. O servidor web (Nginx ou Apache) recebe a requisição HTTP e a direciona para o ponto de entrada do Laravel.</p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">2</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title"><code>public/index.php</code> — O ponto de entrada</div>
+            <p class="lc-desc">
+              <strong>Todo tráfego vai para este único arquivo.</strong> Ele faz três coisas:
+              (1) carrega o autoloader do Composer, (2) cria a instância da aplicação ($app),
+              e (3) envia a requisição para o Kernel. Você raramente edita este arquivo.
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">3</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Application Container é criado <span class="lc-badge">IoC Container</span></div>
+            <p class="lc-desc">
+              O <strong>Service Container</strong> do Laravel é criado. É o coração do framework —
+              um sistema de <em>Inversão de Controle</em> (IoC) que sabe como criar e injetar
+              qualquer dependência. Pense nele como um "registro central" de todos os serviços.
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">4</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">HTTP Kernel é inicializado <span class="lc-badge">app/Http/Kernel.php</span></div>
+            <p class="lc-desc">
+              O HTTP Kernel define os <strong>middleware globais</strong> que toda requisição deve
+              passar. Ele também lista os grupos de middleware ("web" e "api") e os bootstrap
+              classes que preparam o ambiente (como carregar variáveis de ambiente e configurações).
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">5</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Service Providers são registrados e inicializados</div>
+            <p class="lc-desc">
+              Todos os Service Providers listados em <code>config/app.php</code> são carregados.
+              Primeiro o método <code>register()</code> de todos é chamado, depois o
+              <code>boot()</code> de todos. É aqui que o framework se "monta" completamente.
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">6</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Pipeline de Middleware <span class="lc-badge">Filtros</span></div>
+            <p class="lc-desc">
+              A requisição passa por uma "fila" de middleware configurada para aquela rota.
+              Cada middleware pode <em>deixar passar</em>, <em>modificar</em> ou
+              <em>barrar</em> a requisição. Exemplos: verificar se o usuário está logado,
+              verificar CSRF, limitar requisições (rate limiting).
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">7</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Router resolve a rota <span class="lc-badge">routes/web.php</span></div>
+            <p class="lc-desc">
+              O Router compara a URL e o método HTTP da requisição com as rotas definidas em
+              <code>routes/web.php</code> ou <code>routes/api.php</code> e encontra a rota
+              correspondente, identificando qual Controller e método devem ser chamados.
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">8</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Controller é executado <span class="lc-badge">Lógica de negócio</span></div>
+            <p class="lc-desc">
+              O método do Controller é chamado. Aqui acontece a lógica da sua aplicação:
+              buscar dados no banco via Model, processar, validar e preparar a resposta.
+            </p>
+          </div>
+        </div>
+
+        <div class="lc-item">
+          <div class="lc-left">
+            <div class="lc-num">9</div>
+            <div class="lc-line"></div>
+          </div>
+          <div class="lc-content">
+            <div class="lc-title">Response é gerada e enviada de volta</div>
+            <p class="lc-desc">
+              O Controller retorna uma Response (HTML renderizado pelo Blade, JSON, redirect, etc).
+              Essa Response <strong>passa pelo middleware de volta</strong> (no sentido inverso)
+              para qualquer pós-processamento, e finalmente é enviada para o navegador do usuário.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">public/index.php — O ponto de entrada simplificado</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+
+// 1. Carrega o autoloader do Composer (conhece todas as classes do Laravel)
+require __DIR__.'/../vendor/autoload.php';
+
+// 2. "Liga" o Laravel: cria o Application Container
+$app = require_once __DIR__.'/../bootstrap/app.php';
+
+// 3. Cria o Kernel HTTP (que gerencia middleware e bootstrap)
+$kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+
+// 4. Passa a requisição para o Kernel e obtém a Response
+$response = $kernel->handle(
+    $request = Illuminate\Http\Request::capture()
+);
+
+// 5. Envia a Response para o browser
+$response->send();
+
+// 6. Finaliza e limpa (dispara eventos de encerramento)
+$kernel->terminate($request, $response);</code></pre>
+      </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 8: SERVICE PROVIDERS ══════════ -->
+    <section class="section" id="service-providers">
+      <div class="section-header">
+        <div class="section-num">8</div>
+        <h1 class="section-title">Service Providers</h1>
+      </div>
+
+      <p>
+        Service Providers são a <strong>espinha dorsal do bootstrap do Laravel</strong>.
+        São eles que "montam" o framework, registrando todos os componentes no Service Container
+        antes de qualquer requisição ser tratada.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          🔑 <strong>Analogia:</strong> Imagine que você está abrindo uma loja. Antes de abrir
+          a porta para os clientes, você precisa ligar as luzes, colocar os produtos nas prateleiras,
+          ligar o caixa, conectar o sistema… Isso tudo é o que os Service Providers fazem com
+          o Laravel antes de atender uma requisição.
+        </p>
+      </div>
+
+      <h2>Os dois métodos de um Service Provider</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title" style="color: #7c3aed;">🔧 register()</div>
+          <p style="font-size:14px; margin:0;">
+            Chamado <strong>primeiro</strong>. Use para registrar bindings no Service Container.
+            Aqui você diz ao Laravel: "quando alguém precisar de X, crie assim".
+            <strong>Nunca use o método boot() de outros providers aqui</strong> — eles podem
+            não estar carregados ainda.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-title" style="color: #0284c7;">🚀 boot()</div>
+          <p style="font-size:14px; margin:0;">
+            Chamado <strong>depois</strong> que todos os providers foram registrados.
+            Use para tarefas que dependem de outros serviços: registrar rotas, publicar views,
+            definir validators customizados, registrar observers de Model, etc.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">app/Providers/AppServiceProvider.php — Exemplo real</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use App\Services\PagamentoService;
+use App\Contracts\PagamentoInterface;
+
+class AppServiceProvider extends ServiceProvider
+{
+    /**
+     * register() — Liga classes/interfaces a implementações no Container.
+     * Chamado ANTES de qualquer outro boot().
+     */
+    public function register(): void
+    {
+        // Diz ao Laravel: "quando alguém pedir PagamentoInterface,
+        // entregue uma instância de PagamentoService"
+        $this->app->bind(PagamentoInterface::class, PagamentoService::class);
+
+        // Singleton: cria apenas UMA instância durante toda a requisição
+        $this->app->singleton('relatorio', function ($app) {
+            return new \App\Services\RelatorioService(
+                config('relatorio.driver')
+            );
+        });
+    }
+
+    /**
+     * boot() — Inicializações que dependem de outros serviços.
+     * Chamado APÓS todos os register().
+     */
+    public function boot(): void
+    {
+        // Força HTTPS em produção
+        if ($this->app->environment('production')) {
+            \URL::forceScheme('https');
+        }
+
+        // Registra um validator customizado
+        \Validator::extend('cpf_valido', function ($attribute, $value) {
+            return validarCpf($value);
+        });
+
+        // Registra observer do Model Post
+        \App\Models\Post::observe(\App\Observers\PostObserver::class);
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">config/app.php — Onde os providers são registrados</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+return [
+    // ...
+
+    'providers' => ServiceProvider::defaultProviders()->merge([
+        /*
+         * Providers do Framework (não mexa nestes)
+         */
+        // Illuminate\Auth\AuthServiceProvider::class,
+        // Illuminate\Cache\CacheServiceProvider::class,
+        // ...
+
+        /*
+         * Providers da sua aplicação
+         */
+        App\Providers\AppServiceProvider::class,
+        App\Providers\AuthServiceProvider::class,
+        App\Providers\EventServiceProvider::class,
+        App\Providers\RouteServiceProvider::class,
+
+        // Providers de pacotes de terceiros:
+        // Spatie\Permission\PermissionServiceProvider::class,
+    ])->toArray(),
+];</code></pre>
+      </div>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Criando seu próprio Service Provider</div>
+          Use o Artisan: <code>php artisan make:provider MeuNomeProvider</code>
+          <br>O arquivo é criado em <code>app/Providers/</code>. Não esqueça de registrá-lo em
+          <code>config/app.php</code> (nas versões mais antigas) ou em <code>bootstrap/providers.php</code>
+          (Laravel 11+).
+        </div>
+      </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 9: FACADES ══════════ -->
+    <section class="section" id="facades">
+      <div class="section-header">
+        <div class="section-num">9</div>
+        <h1 class="section-title">Facades</h1>
+      </div>
+
+      <p>
+        Facades são uma das features mais características do Laravel. Elas fornecem uma
+        <strong>interface estática simples</strong> para classes disponíveis no Service Container,
+        sem precisar injetar dependências manualmente.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          🪟 <strong>Analogia:</strong> Uma Facade é como o painel de controle de um avião.
+          O piloto aperta um botão e o motor responde — ele não precisa saber como os pistões
+          funcionam internamente. A Facade esconde a complexidade e expõe uma interface simples.
+        </p>
+      </div>
+
+      <h2>Como as Facades funcionam internamente?</h2>
+
+      <div class="card">
+        <p style="margin-bottom:12px; font-size:14px;">Quando você escreve <code>Cache::get('usuario_1')</code>, o Laravel faz o seguinte:</p>
+        <div class="flow-row" style="justify-content:flex-start; flex-wrap:wrap; gap:8px;">
+          <div class="flow-box red" style="font-size:12px; padding:8px 14px;">Cache::get()</div>
+          <div class="flow-arrow" style="font-size:14px;">→</div>
+          <div class="flow-box orange" style="font-size:12px; padding:8px 14px;">__callStatic()</div>
+          <div class="flow-arrow" style="font-size:14px;">→</div>
+          <div class="flow-box indigo" style="font-size:12px; padding:8px 14px;">Container resolve 'cache'</div>
+          <div class="flow-arrow" style="font-size:14px;">→</div>
+          <div class="flow-box green" style="font-size:12px; padding:8px 14px;">CacheManager::get()</div>
+        </div>
+      </div>
+
+      <h2>Facades mais usados no dia a dia</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Facade</th>
+              <th>O que faz</th>
+              <th>Exemplo de uso</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Route</code></td>
+              <td>Define rotas da aplicação</td>
+              <td><code>Route::get('/home', [HomeController::class, 'index']);</code></td>
+            </tr>
+            <tr>
+              <td><code>DB</code></td>
+              <td>Acesso ao banco de dados</td>
+              <td><code>DB::table('users')->where('id', 1)->first();</code></td>
+            </tr>
+            <tr>
+              <td><code>Cache</code></td>
+              <td>Armazenamento em cache</td>
+              <td><code>Cache::put('chave', 'valor', 3600);</code></td>
+            </tr>
+            <tr>
+              <td><code>Auth</code></td>
+              <td>Autenticação de usuários</td>
+              <td><code>Auth::user();</code> / <code>Auth::check();</code></td>
+            </tr>
+            <tr>
+              <td><code>Mail</code></td>
+              <td>Envio de e-mails</td>
+              <td><code>Mail::to($user)->send(new WelcomeMail());</code></td>
+            </tr>
+            <tr>
+              <td><code>Storage</code></td>
+              <td>Sistema de arquivos</td>
+              <td><code>Storage::disk('public')->put('foto.jpg', $conteudo);</code></td>
+            </tr>
+            <tr>
+              <td><code>Log</code></td>
+              <td>Registro de logs</td>
+              <td><code>Log::error('Erro crítico!', ['dados' => $dados]);</code></td>
+            </tr>
+            <tr>
+              <td><code>Session</code></td>
+              <td>Dados de sessão</td>
+              <td><code>Session::put('carrinho', $itens);</code></td>
+            </tr>
+            <tr>
+              <td><code>Event</code></td>
+              <td>Disparar e ouvir eventos</td>
+              <td><code>Event::dispatch(new UserRegistered($user));</code></td>
+            </tr>
+            <tr>
+              <td><code>Validator</code></td>
+              <td>Validação de dados</td>
+              <td><code>Validator::make($dados, ['nome' => 'required|max:255']);</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Facade vs Injeção de Dependência</h2>
+      <p>Ambas as abordagens são válidas. A Facade é mais concisa; a injeção de dependência
+         é mais explícita e facilita os testes unitários.</p>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <div class="compare-card-header facade">🪟 Usando Facade</div>
+          <div class="compare-card-body">
+            <div class="code-block" style="margin:0; border-radius:0 0 14px 14px;">
+<pre><code class="language-php">&lt;?php
+namespace App\Http\Controllers;
+
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+
+class UserController extends Controller
+{
+    public function index()
+    {
+        // Simples e direto
+        $users = Cache::remember(
+            'all_users',
+            3600,
+            fn() => User::all()
+        );
+
+        Log::info('Users listados');
+
+        return view('users.index', compact('users'));
+    }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+        <div class="compare-card">
+          <div class="compare-card-header di">💉 Usando Injeção de Dependência</div>
+          <div class="compare-card-body">
+            <div class="code-block" style="margin:0; border-radius:0 0 14px 14px;">
+<pre><code class="language-php">&lt;?php
+namespace App\Http\Controllers;
+
+use Illuminate\Cache\CacheManager;
+use Psr\Log\LoggerInterface;
+
+class UserController extends Controller
+{
+    public function __construct(
+        private CacheManager $cache,
+        private LoggerInterface $log
+    ) {}
+
+    public function index()
+    {
+        // Mais explícito — ótimo para testes
+        $users = $this->cache->remember(
+            'all_users',
+            3600,
+            fn() => User::all()
+        );
+
+        $this->log->info('Users listados');
+
+        return view('users.index', compact('users'));
+    }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Helpers são atalhos ainda mais curtos!</div>
+          O Laravel também oferece <strong>funções helper globais</strong> como alternativa às Facades:
+          <code>cache()</code>, <code>auth()</code>, <code>session()</code>, <code>config()</code>,
+          <code>view()</code>, <code>redirect()</code>… São funções comuns que podem ser chamadas de qualquer lugar.
+        </div>
+      </div>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══════════ SEÇÃO 10: MIDDLEWARE ══════════ -->
+    <section class="section" id="middleware">
+      <div class="section-header">
+        <div class="section-num">10</div>
+        <h1 class="section-title">Middleware</h1>
+      </div>
+
+      <p>
+        Middleware são <strong>camadas intermediárias</strong> que uma requisição atravessa
+        antes de chegar ao Controller (e que a resposta pode atravessar no caminho de volta).
+        É o mecanismo de "filtros" do Laravel.
+      </p>
+
+      <div class="highlight-box">
+        <p>
+          🛡️ <strong>Analogia:</strong> Imagine entrar num prédio corporativo. Antes de chegar
+          à sua sala (o Controller), você passa pela <em>portaria</em> (autenticação), pelo
+          <em>detector de metais</em> (validação de segurança) e pelo <em>leitor de crachá</em>
+          (autorização de acesso). Cada um desses é um middleware.
+        </p>
+      </div>
+
+      <div class="flow-diagram">
+        <div class="flow-diagram-title">Fluxo do Middleware (vai e volta)</div>
+        <div style="text-align:center; font-size:13px; color:var(--text-gray); margin-bottom:16px;">
+          A requisição passa pelos middlewares de ida <strong>e</strong> de volta
+        </div>
+        <div class="flow-row">
+          <div><div class="flow-box slate" style="font-size:11px; padding:8px 12px;">Request</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box purple" style="font-size:11px; padding:8px 12px;">Auth</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box orange" style="font-size:11px; padding:8px 12px;">CSRF</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box teal" style="font-size:11px; padding:8px 12px;">Throttle</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box red" style="font-size:11px; padding:8px 12px;">Controller</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box teal" style="font-size:11px; padding:8px 12px;">Throttle</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box orange" style="font-size:11px; padding:8px 12px;">CSRF</div></div>
+          <div class="flow-arrow">→</div>
+          <div><div class="flow-box green" style="font-size:11px; padding:8px 12px;">Response</div></div>
+        </div>
+      </div>
+
+      <h2>Middlewares nativos do Laravel</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Middleware</th>
+              <th>Alias</th>
+              <th>O que faz</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Authenticate</code></td>
+              <td><code>auth</code></td>
+              <td>Verifica se o usuário está autenticado. Redireciona para login se não estiver.</td>
+            </tr>
+            <tr>
+              <td><code>VerifyCsrfToken</code></td>
+              <td><code>csrf</code></td>
+              <td>Protege contra ataques CSRF (Cross-Site Request Forgery) em formulários.</td>
+            </tr>
+            <tr>
+              <td><code>ThrottleRequests</code></td>
+              <td><code>throttle</code></td>
+              <td>Limita o número de requisições por minuto. Padrão: 60/minuto para APIs.</td>
+            </tr>
+            <tr>
+              <td><code>RedirectIfAuthenticated</code></td>
+              <td><code>guest</code></td>
+              <td>Redireciona usuários já logados (para não acessar login/registro novamente).</td>
+            </tr>
+            <tr>
+              <td><code>EnsureEmailIsVerified</code></td>
+              <td><code>verified</code></td>
+              <td>Garante que o e-mail do usuário foi verificado para acessar a rota.</td>
+            </tr>
+            <tr>
+              <td><code>TrimStrings</code></td>
+              <td>— (global)</td>
+              <td>Remove espaços extras de todos os inputs automaticamente.</td>
+            </tr>
+            <tr>
+              <td><code>HandleCors</code></td>
+              <td>— (global)</td>
+              <td>Configura os headers CORS para APIs acessadas por outros domínios.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Criando um Middleware customizado</h2>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">Terminal — Gerando o arquivo via Artisan</span>
+        </div>
+        <pre><code class="language-bash"># Gera o arquivo em app/Http/Middleware/VerificarIdade.php
+php artisan make:middleware VerificarIdade</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">app/Http/Middleware/VerificarIdade.php — Middleware customizado</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class VerificarIdade
+{
+    /**
+     * Toda a lógica fica no método handle().
+     *
+     * @param  Request  $request   A requisição atual
+     * @param  Closure  $next      A "próxima camada" do pipeline
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        $idade = $request->input('idade');
+
+        // Se a idade for menor que 18, barra a requisição
+        if ($idade !== null && $idade < 18) {
+            return response()->json([
+                'erro' => 'Acesso restrito para maiores de 18 anos.'
+            ], 403);
+        }
+
+        // "Deixa passar" para o próximo middleware ou controller
+        return $next($request);
+    }
+}</code></pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <div class="code-dots"><div class="code-dot r"></div><div class="code-dot y"></div><div class="code-dot g"></div></div>
+          <span class="code-filename">routes/web.php — Aplicando middleware em rotas</span>
+        </div>
+        <pre><code class="language-php">&lt;?php
+use App\Http\Controllers\PainelController;
+use App\Http\Controllers\AdminController;
+use Illuminate\Support\Facades\Route;
+
+// Aplica um middleware em uma rota específica
+Route::get('/painel', [PainelController::class, 'index'])
+    ->middleware('auth'); // Apenas usuários logados
+
+// Aplica múltiplos middlewares
+Route::get('/admin', [AdminController::class, 'index'])
+    ->middleware(['auth', 'verified']); // Logado + e-mail verificado
+
+// Grupo de rotas com middleware compartilhado
+Route::middleware(['auth'])->group(function () {
+    Route::get('/perfil', [PerfilController::class, 'show']);
+    Route::get('/configuracoes', [ConfigController::class, 'index']);
+    Route::get('/pedidos', [PedidoController::class, 'index']);
+});
+
+// Usando o middleware customizado com alias
+Route::get('/conteudo-adulto', [ConteudoController::class, 'index'])
+    ->middleware('verificar.idade');</code></pre>
+      </div>
+
+      <div class="info-box tip">
+        <span class="info-box-icon">💡</span>
+        <div class="info-box-content">
+          <div class="info-box-title">Registrando o alias do seu middleware</div>
+          No Laravel 10 e anteriores, registre em <code>app/Http/Kernel.php</code> no array
+          <code>$routeMiddleware</code>. No Laravel 11+, use o arquivo
+          <code>bootstrap/app.php</code> com <code>->withMiddleware()</code>.
+          <br><br>
+          <code>'verificar.idade' => \App\Http\Middleware\VerificarIdade::class</code>
+        </div>
+      </div>
+
+      <h2>Grupos de Middleware: "web" vs "api"</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">🌐 Grupo <code>web</code></div>
+          <p style="font-size:14px; margin-bottom:10px;">Aplicado automaticamente em <code>routes/web.php</code>. Inclui:</p>
+          <ul style="font-size:13px; margin:0; padding-left:18px;">
+            <li>Sessões (StartSession)</li>
+            <li>Proteção CSRF (VerifyCsrfToken)</li>
+            <li>Cookies criptografados</li>
+            <li>Flash messages</li>
+            <li>Compartilhar erros com views</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">🔌 Grupo <code>api</code></div>
+          <p style="font-size:14px; margin-bottom:10px;">Aplicado automaticamente em <code>routes/api.php</code>. Inclui:</p>
+          <ul style="font-size:13px; margin:0; padding-left:18px;">
+            <li>Rate limiting (60 req/min)</li>
+            <li>Sem sessão (stateless)</li>
+            <li>Sem CSRF (usa tokens de autenticação)</li>
+            <li>Prefixo <code>/api</code> automático</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CONCLUSÃO -->
+    <div class="divider"></div>
+
+    <section class="section" id="conclusao">
+      <div class="card" style="background: linear-gradient(135deg, #0f172a, #1e1b4b); border: none; padding: 40px;">
+        <div style="text-align:center;">
+          <div style="font-size:48px; margin-bottom:16px;">🎉</div>
+          <h2 style="color:#fff; font-size:26px; margin-bottom:12px; margin-top:0;">Parabéns! Você chegou ao final.</h2>
+          <p style="color:rgba(255,255,255,0.65); font-size:15px; max-width:520px; margin:0 auto 28px;">
+            Agora você entende os conceitos fundamentais da arquitetura Laravel: MVC, ciclo de vida
+            de uma requisição, Service Providers, Facades e Middleware. Essa é a base para construir
+            aplicações profissionais!
+          </p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="https://laravel.com/docs" target="_blank" rel="noopener"
+               style="background: var(--laravel-red); color:#fff; padding:10px 24px; border-radius:8px;
+                      text-decoration:none; font-weight:600; font-size:14px;">
+              📚 Documentação Oficial
+            </a>
+            <a href="https://laracasts.com" target="_blank" rel="noopener"
+               style="background:rgba(255,255,255,0.1); color:#fff; padding:10px 24px; border-radius:8px;
+                      text-decoration:none; font-weight:600; font-size:14px;">
+              🎬 Laracasts (vídeos)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:32px;">Próximos passos sugeridos</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">📚 Aprofunde nos conceitos</div>
+          <ul style="font-size:14px; margin:0; padding-left:18px;">
+            <li>Eloquent ORM e Relacionamentos</li>
+            <li>Migrations e Seeders</li>
+            <li>Blade Templates avançado</li>
+            <li>Validação com Form Requests</li>
+            <li>Autenticação com Laravel Breeze</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-title">🚀 Evolua para features avançadas</div>
+          <ul style="font-size:14px; margin:0; padding-left:18px;">
+            <li>Queues e Jobs</li>
+            <li>Events e Listeners</li>
+            <li>APIs REST com Sanctum</li>
+            <li>Testes com PHPUnit/Pest</li>
+            <li>Deploy com Laravel Forge/Vapor</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.content -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>
+      Feito com ❤️ para iniciantes no Laravel.
+      Documentação oficial em <a href="https://laravel.com/docs" target="_blank" rel="noopener">laravel.com/docs</a>
+    </p>
+    <p style="margin-top:8px; font-size:12px; color:rgba(255,255,255,0.3);">
+      PHP &bull; Laravel &bull; MVC &bull; Service Providers &bull; Facades &bull; Middleware
+    </p>
+  </footer>
+
+</main><!-- /.main -->
+
+<button id="back-to-top" title="Voltar ao topo">↑</button>
+<button id="menu-btn" title="Menu">&#9776;</button>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js" crossorigin="anonymous"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
